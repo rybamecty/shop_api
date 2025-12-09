@@ -1,0 +1,267 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "username": "admin",
+      "password": "pbkdf2_sha256$600000$test$hash",
+      "is_superuser": true,
+      "is_staff": true,
+      "is_active": true,
+      "email": "admin@example.com",
+      "date_joined": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 1,
+    "fields": {
+      "name": "Фрукты",
+      "slug": "fruits",
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 2,
+    "fields": {
+      "name": "Овощи",
+      "slug": "vegetables",
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "shop.category",
+    "pk": 3,
+    "fields": {
+      "name": "Молочные продукты",
+      "slug": "dairy",
+      "created_at": "2024-01-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "shop.subcategory",
+    "pk": 1,
+    "fields": {
+      "name": "Цитрусовые",
+      "slug": "citrus",
+      "category": 1,
+      "created_at": "2024-01-01T11:00:00Z"
+    }
+  },
+  {
+    "model": "shop.subcategory",
+    "pk": 2,
+    "fields": {
+      "name": "Ягоды",
+      "slug": "berries",
+      "category": 1,
+      "created_at": "2024-01-01T11:00:00Z"
+    }
+  },
+  {
+    "model": "shop.subcategory",
+    "pk": 3,
+    "fields": {
+      "name": "Корнеплоды",
+      "slug": "root-vegetables",
+      "category": 2,
+      "created_at": "2024-01-01T11:00:00Z"
+    }
+  },
+  {
+    "model": "shop.subcategory",
+    "pk": 4,
+    "fields": {
+      "name": "Листовые овощи",
+      "slug": "leafy-vegetables",
+      "category": 2,
+      "created_at": "2024-01-01T11:00:00Z"
+    }
+  },
+  {
+    "model": "shop.subcategory",
+    "pk": 5,
+    "fields": {
+      "name": "Молоко",
+      "slug": "milk",
+      "category": 3,
+      "created_at": "2024-01-01T11:00:00Z"
+    }
+  },
+  {
+    "model": "shop.subcategory",
+    "pk": 6,
+    "fields": {
+      "name": "Сыры",
+      "slug": "cheese",
+      "category": 3,
+      "created_at": "2024-01-01T11:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "name": "Апельсин",
+      "slug": "orange",
+      "subcategory": 1,
+      "price": "150.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "name": "Лимон",
+      "slug": "lemon",
+      "subcategory": 1,
+      "price": "120.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+      "name": "Мандарин",
+      "slug": "mandarin",
+      "subcategory": 1,
+      "price": "180.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+      "name": "Клубника",
+      "slug": "strawberry",
+      "subcategory": 2,
+      "price": "350.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 5,
+    "fields": {
+      "name": "Черника",
+      "slug": "blueberry",
+      "subcategory": 2,
+      "price": "400.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 6,
+    "fields": {
+      "name": "Морковь",
+      "slug": "carrot",
+      "subcategory": 3,
+      "price": "80.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 7,
+    "fields": {
+      "name": "Свекла",
+      "slug": "beet",
+      "subcategory": 3,
+      "price": "70.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 8,
+    "fields": {
+      "name": "Картофель",
+      "slug": "potato",
+      "subcategory": 3,
+      "price": "50.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 9,
+    "fields": {
+      "name": "Салат Айсберг",
+      "slug": "iceberg-lettuce",
+      "subcategory": 4,
+      "price": "90.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 10,
+    "fields": {
+      "name": "Шпинат",
+      "slug": "spinach",
+      "subcategory": 4,
+      "price": "120.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 11,
+    "fields": {
+      "name": "Молоко 3.2%",
+      "slug": "milk-3-2",
+      "subcategory": 5,
+      "price": "85.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 12,
+    "fields": {
+      "name": "Молоко безлактозное",
+      "slug": "lactose-free-milk",
+      "subcategory": 5,
+      "price": "110.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 13,
+    "fields": {
+      "name": "Сыр Пармезан",
+      "slug": "parmesan",
+      "subcategory": 6,
+      "price": "650.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 14,
+    "fields": {
+      "name": "Сыр Моцарелла",
+      "slug": "mozzarella",
+      "subcategory": 6,
+      "price": "380.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 15,
+    "fields": {
+      "name": "Сыр Чеддер",
+      "slug": "cheddar",
+      "subcategory": 6,
+      "price": "420.00",
+      "created_at": "2024-01-01T12:00:00Z"
+    }
+  }
+]
