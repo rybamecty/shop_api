@@ -26,7 +26,11 @@ urlpatterns = [
 
     path('admin/', admin.site.urls),
 
-    # API endpoints
+    # API v1 endpoints
+    path('api/v1/', include('shop.urls')),
+    path('api/v1/', include('cart.urls')),
+
+    # Legacy API endpoints (redirect to v1)
     path('api/', include('shop.urls')),
     path('api/', include('cart.urls')),
 
