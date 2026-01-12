@@ -12,13 +12,6 @@ from .serializers import (
 )
 
 
-class IsOwner(permissions.BasePermission):
-    """Разрешение: только владелец корзины"""
-
-    def has_object_permission(self, request, view, obj):
-        return obj.user == request.user
-
-
 class CartViewSet(viewsets.ViewSet):
     """
     ViewSet для управления корзиной
@@ -29,7 +22,7 @@ class CartViewSet(viewsets.ViewSet):
     remove_item: Удалить товар из корзины
     clear: Очистить корзину
     """
-    permission_classes = [permissions.IsAuthenticated, IsOwner]
+    permission_classes = [permissions.IsAuthenticated]
 
     def get_cart(self):
         """Получение или создание корзины пользователя"""
@@ -58,6 +51,13 @@ class CartViewSet(viewsets.ViewSet):
         product = get_object_or_404(Product, id=serializer.validated_data['product_id'])
         quantity = serializer.validated_data['quantity']
 
+        # Проверяем наличие товара на складе
+        if product.stock < quantity:
+            return Response(
+                {'error': f'Недостаточно товара на складе. Доступно: {product.stock}'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
         # Проверяем, есть ли уже товар в корзине
         cart_item, created = CartItem.objects.get_or_create(
             cart=cart,
@@ -66,8 +66,14 @@ class CartViewSet(viewsets.ViewSet):
         )
 
         if not created:
-            # Если товар уже есть, увеличиваем количество
-            cart_item.quantity += quantity
+            # Если товар уже есть, проверяем общее количество
+            new_quantity = cart_item.quantity + quantity
+            if product.stock < new_quantity:
+                return Response(
+                    {'error': f'Недостаточно товара на складе. Доступно: {product.stock}, в корзине: {cart_item.quantity}'},
+                    status=status.HTTP_400_BAD_REQUEST
+                )
+            cart_item.quantity = new_quantity
             cart_item.save()
 
         item_serializer = CartItemSerializer(cart_item)
@@ -90,7 +96,16 @@ class CartViewSet(viewsets.ViewSet):
         serializer = UpdateCartItemSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        cart_item.quantity = serializer.validated_data['quantity']
+        new_quantity = serializer.validated_data['quantity']
+
+        # Проверяем наличие товара на складе
+        if cart_item.product.stock < new_quantity:
+            return Response(
+                {'error': f'Недостаточно товара на складе. Доступно: {cart_item.product.stock}'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        cart_item.quantity = new_quantity
         cart_item.save()
 
         item_serializer = CartItemSerializer(cart_item)

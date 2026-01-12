@@ -32,6 +32,7 @@ class ProductSerializer(serializers.ModelSerializer):
     images = ProductImageSerializer(many=True, read_only=True)
     category = serializers.CharField(source='subcategory.category.name', read_only=True)
     subcategory_name = serializers.CharField(source='subcategory.name', read_only=True)
+    in_stock = serializers.BooleanField(read_only=True)
 
     class Meta:
         model = Product
@@ -43,9 +44,12 @@ class ProductSerializer(serializers.ModelSerializer):
             'subcategory_name',
             'subcategory',
             'price',
+            'description',
+            'stock',
+            'in_stock',
             'images'
         ]
-        read_only_fields = ['slug']
+        read_only_fields = ['slug', 'in_stock']
 
 
 class ProductListSerializer(serializers.ModelSerializer):
@@ -53,6 +57,7 @@ class ProductListSerializer(serializers.ModelSerializer):
     images = serializers.SerializerMethodField()
     category = serializers.CharField(source='subcategory.category.name', read_only=True)
     subcategory_name = serializers.CharField(source='subcategory.name', read_only=True)
+    in_stock = serializers.BooleanField(read_only=True)
 
     class Meta:
         model = Product
@@ -63,6 +68,8 @@ class ProductListSerializer(serializers.ModelSerializer):
             'category',
             'subcategory_name',
             'price',
+            'stock',
+            'in_stock',
             'images'
         ]
 
